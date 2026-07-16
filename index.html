@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FluxConvert — Conversor de archivos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root { --ink:#15222e; --muted:#6e7b86; --line:#dde5e8; --cream:#f7f7f4; --mint:#c9f3dc; --blue:#2368e9; --navy:#132d48; }
+      * { box-sizing:border-box; }
+      body { margin:0; color:var(--ink); background:var(--cream); font-family:Manrope,system-ui,sans-serif; }
+      nav { height:76px; display:flex; align-items:center; justify-content:space-between; max-width:1200px; margin:auto; padding:0 28px; }
+      .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; letter-spacing:-.7px; }
+      .mark { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:#0c4538; background:var(--mint); font-size:19px; }
+      .navlinks { display:flex; align-items:center; gap:25px; color:#43515c; font-size:14px; font-weight:700; }
+      .navlinks a { color:inherit; text-decoration:none; } .login { border:1px solid #cdd7db; border-radius:9px; padding:10px 15px; }
+      main { max-width:1040px; margin:52px auto 0; padding:0 28px 65px; }
+      .eyebrow { display:inline-flex; gap:8px; align-items:center; color:#265e50; background:#def9e9; padding:7px 11px; border-radius:99px; font:500 11px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.06em; }
+      h1 { max-width:760px; margin:19px auto 12px; font-size:clamp(38px,6vw,66px); line-height:1.04; letter-spacing:-3.5px; text-align:center; }
+      .intro { max-width:620px; margin:0 auto 36px; text-align:center; color:var(--muted); font-size:16px; line-height:1.6; }
+      .converter { background:#fff; border:1px solid var(--line); border-radius:22px; padding:23px; box-shadow:0 18px 50px rgba(21,34,46,.07); }
+      .drop { min-height:210px; display:grid; place-items:center; text-align:center; border:2px dashed #b7c7cb; border-radius:16px; background:#fbfdfd; cursor:pointer; transition:.2s; }
+      .drop:hover,.drop.dragover { border-color:var(--blue); background:#f4f8ff; } .drop svg { color:var(--blue); margin-bottom:9px; }
+      .drop strong { display:block; font-size:17px; } .drop span { display:block; color:var(--muted); font-size:13px; margin-top:5px; }
+      input[type=file] { display:none; } .selected { display:none; align-items:center; gap:11px; margin-top:16px; padding:12px 14px; border:1px solid var(--line); border-radius:11px; font-size:13px; }
+      .file-icon { color:var(--blue); font-size:20px; } .file-name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .remove { border:0; background:transparent; color:#8a97a0; cursor:pointer; font-size:20px; }
+      .settings { display:grid; grid-template-columns:1fr 1fr auto; align-items:end; gap:14px; margin-top:21px; }
+      label { display:block; margin:0 0 7px; color:#63727d; font-size:12px; font-weight:800; } select { width:100%; padding:13px 38px 13px 13px; border:1px solid #cfd9dd; border-radius:10px; background:#fff; color:var(--ink); font-family:inherit; font-weight:700; appearance:auto; }
+      .swap { width:45px; height:45px; border:1px solid #d7e0e4; border-radius:10px; background:#fff; color:var(--blue); font-size:19px; cursor:pointer; }
+      .convert { display:block; width:100%; margin-top:20px; padding:15px; border:0; border-radius:10px; color:#fff; background:var(--blue); font:800 15px Manrope,sans-serif; cursor:pointer; box-shadow:0 8px 18px rgba(35,104,233,.22); } .convert:disabled { opacity:.48; cursor:not-allowed; }
+      .notice { margin:15px 0 0; color:#84919a; text-align:center; font-size:11px; } .notice span { color:#259d66; }
+      .formats { margin-top:68px; } .formats h2 { margin:0; text-align:center; font-size:26px; letter-spacing:-1px; } .formats > p { margin:8px 0 25px; color:var(--muted); text-align:center; font-size:14px; }
+      .format-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; } .format { padding:17px; border:1px solid var(--line); border-radius:13px; background:#fff; } .format b { display:block; font:500 14px 'DM Mono',monospace; color:var(--blue); } .format small { color:var(--muted); font-size:11px; }
+      footer { border-top:1px solid var(--line); padding:23px 28px; color:#73808a; text-align:center; font-size:12px; }
+      @media (max-width:650px) { nav { padding:0 18px; } .navlinks a { display:none; } main { margin-top:30px; padding:0 16px 45px; } h1 { letter-spacing:-2px; } .converter { padding:14px; } .settings { grid-template-columns:1fr 1fr; } .swap { grid-column:2; justify-self:end; margin-top:-59px; transform:translateX(-4px); } .format-grid { grid-template-columns:repeat(2,1fr); } }
+    </style>
+  </head>
+  <body>
+    <nav><div class="brand"><div class="mark">↻</div>FluxConvert</div><div class="navlinks"><a href="#formatos">Formatos</a><a href="#como-funciona">Cómo funciona</a><a href="#">Ayuda</a><a href="#" class="login">Iniciar sesión</a></div></nav>
+    <main>
+      <div style="text-align:center"><span class="eyebrow">✦ conversión rápida y privada</span></div>
+      <h1>Convierte cualquier archivo, sin complicaciones.</h1>
+      <p class="intro">Video, audio e imágenes. Arrastra tu archivo, elige el formato y déjanos hacer el resto.</p>
+      <section class="converter" id="como-funciona">
+        <label class="drop" id="dropZone" for="fileInput"><div><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3m0 0L7 8m5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><strong>Arrastra y suelta tu archivo aquí</strong><span>o haz clic para seleccionar desde tu dispositivo</span></div></label>
+        <input id="fileInput" type="file" />
+        <div class="selected" id="selected"><span class="file-icon">◫</span><span class="file-name" id="fileName"></span><button class="remove" id="remove" title="Quitar archivo">×</button></div>
+        <div class="settings"><div><label for="from">CONVERTIR DESDE</label><select id="from"><option value="auto">Detectar automáticamente</option></select></div><div><label for="to">CONVERTIR A</label><select id="to"></select></div><button class="swap" id="swap" title="Intercambiar formatos">⇄</button></div>
+        <button class="convert" id="convert" disabled>Selecciona un archivo para continuar</button>
+        <p class="notice"><span>●</span> Tus archivos están protegidos y se eliminan automáticamente tras la conversión.</p>
+      </section>
+      <section class="formats" id="formatos"><h2>Formatos compatibles</h2><p>Una selección de los principales formatos disponibles.</p><div class="format-grid" id="formatGrid"></div></section>
+    </main>
+    <footer>© 2026 FluxConvert · Convierte archivos de forma simple</footer>
+    <script>
+      const categories = { Video:['MP4','AVI','MKV','MOV','WMV','FLV','WEBM','MPEG','MPG','M4V','3GP','TS','VOB','OGV'], Audio:['MP3','WAV','AAC','FLAC','OGG','M4A','WMA','AIFF','OPUS','AMR'], Imagen:['JPG','JPEG','PNG','WEBP','GIF','BMP','TIFF','ICO','AVIF'] };
+      const all = Object.values(categories).flat(); const from = document.querySelector('#from'), to = document.querySelector('#to');
+      all.forEach(f => { from.insertAdjacentHTML('beforeend', `<option value="${f.toLowerCase()}">.${f.toLowerCase()}</option>`); to.insertAdjacentHTML('beforeend', `<option value="${f.toLowerCase()}" ${f==='MP4'?'selected':''}>.${f.toLowerCase()}</option>`); });
+      const grid = document.querySelector('#formatGrid'); Object.entries(categories).forEach(([cat, values]) => values.slice(0,6).forEach(f => grid.insertAdjacentHTML('beforeend', `<div class="format"><b>.${f.toLowerCase()}</b><small>${cat}</small></div>`)));
+      const input=document.querySelector('#fileInput'), selected=document.querySelector('#selected'), name=document.querySelector('#fileName'), button=document.querySelector('#convert'), drop=document.querySelector('#dropZone');
+      let selectedFile = null;
+      function setFile(file) { if (!file) return; selectedFile=file; name.textContent=file.name; selected.style.display='flex'; button.disabled=false; button.textContent=`Convertir a ${to.value.toUpperCase()}`; const ext=file.name.split('.').pop().toLowerCase(); if(all.map(x=>x.toLowerCase()).includes(ext)) from.value=ext; }
+      input.addEventListener('change',e=>setFile(e.target.files[0])); ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('dragover')})); ['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('dragover')})); drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+      document.querySelector('#remove').onclick=()=>{input.value='';selectedFile=null;selected.style.display='none';button.disabled=true;button.textContent='Selecciona un archivo para continuar'}; to.onchange=()=>{if(!button.disabled) button.textContent=`Convertir a ${to.value.toUpperCase()}`}; document.querySelector('#swap').onclick=()=>{if(from.value==='auto')return;[from.value,to.value]=[to.value,from.value];to.dispatchEvent(new Event('change'))};
+      button.onclick=async()=>{
+        if(!selectedFile) return;
+        const oldText=button.textContent; button.disabled=true; button.textContent='Convirtiendo…';
+        try { const data=new FormData(); data.append('file',selectedFile); data.append('format',to.value);
+          const response=await fetch('/convert',{method:'POST',body:data});
+          if(!response.ok) throw new Error(await response.text());
+          const blob=await response.blob(), url=URL.createObjectURL(blob), link=document.createElement('a');
+          link.href=url; link.download=`${selectedFile.name.replace(/\.[^.]+$/,'')}.${to.value}`; link.click(); URL.revokeObjectURL(url);
+        } catch(error) { alert(`No se pudo convertir el archivo. ${error.message}`); }
+        finally { button.disabled=false; button.textContent=oldText; }
+      };
+    </script>
+  </body>
+</html>
